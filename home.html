@@ -1,0 +1,843 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ResumeAI | Smart Resume Analyzer</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f6f7fb;
+            color: #172033;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            background: #111827;
+            padding: 18px 0;
+        }
+
+        .navbar-brand {
+            font-size: 23px;
+            font-weight: 800;
+            color: white !important;
+            letter-spacing: -1px;
+        }
+
+        .brand-icon {
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            padding: 9px 12px;
+            border-radius: 10px;
+            margin-right: 9px;
+        }
+
+        .nav-link {
+            color: #d1d5db !important;
+            font-size: 14px;
+            margin-left: 18px;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+        }
+
+        /* Hero Section */
+
+        .hero {
+            background: linear-gradient(
+                120deg,
+                #111827,
+                #25204a,
+                #43318a
+            );
+
+            padding: 85px 20px 115px;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 9px 17px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 5vw, 55px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            color: #a78bfa;
+        }
+
+        .hero p {
+            color: #d1d5db;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 20px auto 0;
+        }
+
+        /* Main Content */
+
+        .main-section {
+            max-width: 950px;
+            margin: -65px auto 0;
+            padding: 0 18px;
+            position: relative;
+        }
+
+        .analyzer-card {
+            background: white;
+            border-radius: 22px;
+            padding: 40px;
+            box-shadow: 0 15px 50px rgba(20, 20, 50, 0.10);
+            border: 1px solid #ececf4;
+        }
+
+        .section-heading {
+            font-size: 25px;
+            font-weight: 800;
+            color: #172033;
+            letter-spacing: -0.7px;
+        }
+
+        .section-description {
+            color: #7b8496;
+            font-size: 14px;
+            margin-top: 8px;
+            margin-bottom: 30px;
+        }
+
+        /* Form */
+
+        .form-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #293449;
+            margin-bottom: 10px;
+        }
+
+        .form-control {
+            border: 1px solid #e1e5ee;
+            border-radius: 11px;
+            padding: 13px 15px;
+            font-size: 14px;
+            background: #fbfcff;
+        }
+
+        .form-control:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 3px rgba(139,92,246,0.12);
+            background: white;
+        }
+
+        .upload-box {
+            border: 2px dashed #c7b8f8;
+            border-radius: 14px;
+            padding: 28px 20px;
+            background: #faf8ff;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .upload-box:hover {
+            border-color: #8b5cf6;
+            background: #f4efff;
+        }
+
+        .upload-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .upload-box input {
+            margin-top: 15px;
+        }
+
+        .upload-help {
+            font-size: 12px;
+            color: #858da0;
+            margin-top: 9px;
+        }
+
+        .analyze-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+            background: linear-gradient(
+                100deg,
+                #7c3aed,
+                #6366f1
+            );
+            transition: 0.3s;
+        }
+
+        .analyze-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(99,102,241,0.3);
+        }
+
+        /* Feature Cards */
+
+        .features {
+            max-width: 950px;
+            margin: 65px auto;
+            padding: 0 18px;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid #ececf4;
+            padding: 24px;
+            height: 100%;
+            border-radius: 16px;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(20,20,50,0.07);
+        }
+
+        .feature-icon {
+            font-size: 27px;
+            margin-bottom: 14px;
+        }
+
+        .feature-card h5 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: #7b8496;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        /* Results */
+
+        .results-section {
+            max-width: 950px;
+            margin: 45px auto;
+            padding: 0 18px;
+        }
+
+        .result-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(20,20,50,0.07);
+            border: 1px solid #ececf4;
+        }
+
+        .result-title {
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .score-box {
+            background: #f6f3ff;
+            border: 1px solid #e9ddff;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .score-number {
+            font-size: 46px;
+            font-weight: 800;
+            color: #7c3aed;
+        }
+
+        .score-label {
+            color: #777f91;
+            font-size: 13px;
+        }
+
+        .progress {
+            height: 13px;
+            background: #e9e5f3;
+            border-radius: 20px;
+        }
+
+        .progress-bar {
+            background: linear-gradient(
+                90deg,
+                #8b5cf6,
+                #6366f1
+            );
+            border-radius: 20px;
+        }
+
+        .result-subheading {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .skill-badge {
+            display: inline-block;
+            padding: 9px 14px;
+            margin: 4px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .matched {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .missing {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .resume-skill {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .extracted-text {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            max-height: 350px;
+            overflow-y: auto;
+            font-size: 13px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #111827;
+            color: #9ca3af;
+            text-align: center;
+            padding: 25px 15px;
+            font-size: 13px;
+            margin-top: 70px;
+        }
+
+        @media(max-width: 768px) {
+
+            .hero {
+                padding: 65px 18px 105px;
+            }
+
+            .analyzer-card {
+                padding: 25px 18px;
+            }
+
+            .result-card {
+                padding: 23px 17px;
+            }
+
+            .navbar-brand {
+                font-size: 19px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            <span class="brand-icon">✦</span> ResumeAI
+        </a>
+
+        <button class="navbar-toggler bg-light"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse"
+             id="navbarMenu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#home">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#analyzer">
+                        Analyzer
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#features">
+                        Features
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="container">
+
+        <div class="hero-tag">
+            ✦ SMART RESUME ANALYSIS PLATFORM
+        </div>
+
+        <h1>
+            Build Your Career With
+            <br>
+            <span>Smarter Resume Analysis</span>
+        </h1>
+
+        <p>
+            Upload your resume, compare it with job requirements,
+            discover your skill gaps and understand how well
+            your profile matches your dream job.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- UPLOAD FORM -->
+
+<section class="main-section" id="analyzer">
+
+    <div class="analyzer-card">
+
+        <div class="text-center">
+
+            <h2 class="section-heading">
+                Start Your Resume Analysis
+            </h2>
+
+            <p class="section-description">
+                Enter your details and upload your resume
+                to get your personalized analysis.
+            </p>
+
+        </div>
+
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+
+            <!-- NAME -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    name="name"
+                    class="form-control"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+            </div>
+
+
+            <!-- RESUME -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Upload Your Resume
+                </label>
+
+                <div class="upload-box">
+
+                    <div class="upload-icon">
+                        📄
+                    </div>
+
+                    <h6 class="fw-bold">
+                        Choose your resume file
+                    </h6>
+
+                    <p class="text-muted small mb-2">
+                        Upload your PDF or DOCX document
+                    </p>
+
+                    <input
+                        type="file"
+                        name="resume_file"
+                        class="form-control"
+                        accept=".pdf,.docx"
+                        required
+                    >
+
+                    <div class="upload-help">
+                        Supported formats: PDF, DOCX
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- JOB DESCRIPTION -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Job Description
+                </label>
+
+                <textarea
+                    name="job_description"
+                    class="form-control"
+                    rows="7"
+                    placeholder="Paste the complete job description here..."
+                    required
+                ></textarea>
+
+                <div class="upload-help">
+                    Paste the job requirements to compare
+                    them with your resume skills.
+                </div>
+
+            </div>
+
+
+            <!-- BUTTON -->
+
+            <button type="submit"
+                    class="analyze-btn">
+
+                ✦ Analyze My Resume
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="features" id="features">
+
+    <div class="text-center mb-4">
+
+        <h2 class="section-heading">
+            Powerful Features
+        </h2>
+
+        <p class="section-description">
+            Everything you need to understand your resume better.
+        </p>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">📄</div>
+
+                <h5>Resume Parsing</h5>
+
+                <p>
+                    Extract important information and skills
+                    from PDF and DOCX resumes.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🎯</div>
+
+                <h5>Job Match Score</h5>
+
+                <p>
+                    Compare resume skills with job requirements
+                    and calculate a matching percentage.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🚀</div>
+
+                <h5>Skill Gap Analysis</h5>
+
+                <p>
+                    Identify matched and missing skills
+                    to understand areas for improvement.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ANALYSIS RESULTS -->
+
+{% if uploaded %}
+
+<section class="results-section">
+
+    <div class="result-card">
+
+        <h3 class="result-title">
+            Analysis Results
+        </h3>
+
+        <p class="text-muted small mt-2">
+            Your resume has been successfully analyzed.
+        </p>
+
+
+        <!-- SCORE -->
+
+        <div class="score-box">
+
+            <div class="score-label">
+                YOUR RESUME MATCH SCORE
+            </div>
+
+            <div class="score-number">
+                {{ match_percentage }}%
+            </div>
+
+            <div class="score-label">
+                Based on detected job skills
+            </div>
+
+        </div>
+
+
+        <!-- PROGRESS BAR -->
+
+        <div class="progress mb-4">
+
+            <div class="progress-bar"
+                 role="progressbar"
+                 style="width: {{ match_percentage }}%;"
+                 aria-valuenow="{{ match_percentage }}"
+                 aria-valuemin="0"
+                 aria-valuemax="100">
+
+            </div>
+
+        </div>
+
+
+        <!-- MATCHED SKILLS -->
+
+        <div class="mt-4">
+
+            <h5 class="result-subheading text-success">
+                ✓ Matched Skills
+            </h5>
+
+            {% for skill in matched_skills %}
+
+                <span class="skill-badge matched">
+                    {{ skill }}
+                </span>
+
+            {% empty %}
+
+                <p class="text-muted small">
+                    No matching skills found.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- MISSING SKILLS -->
+
+        <div class="mt-4">
+
+            <h5 class="result-subheading text-danger">
+                ✕ Missing Skills
+            </h5>
+
+            {% for skill in missing_skills %}
+
+                <span class="skill-badge missing">
+                    {{ skill }}
+                </span>
+
+            {% empty %}
+
+                <p class="text-muted small">
+                    No missing skills found!
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- RESUME SKILLS -->
+
+        <div class="mt-4">
+
+            <h5 class="result-subheading">
+                All Detected Resume Skills
+            </h5>
+
+            {% for skill in resume_skills %}
+
+                <span class="skill-badge resume-skill">
+                    {{ skill }}
+                </span>
+
+            {% empty %}
+
+                <p class="text-muted small">
+                    No skills detected in the resume.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- EXTRACTED TEXT -->
+
+        <div class="mt-5">
+
+            <h5 class="result-subheading">
+                Extracted Resume Text
+            </h5>
+
+            <div class="extracted-text">{{ extracted_text }}</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p class="mb-1">
+        © 2026 ResumeAI. All Rights Reserved.
+    </p>
+
+    <p class="mb-0">
+        Smart Resume Analysis for a Smarter Career.
+    </p>
+
+</footer>
+
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+</body>
+
+</html>
